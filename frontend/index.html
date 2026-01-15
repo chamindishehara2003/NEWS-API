@@ -1,0 +1,311 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>News API Interface</title>
+    <!-- Bootstrap CSS -->
+    <link href="https://cdn.jsdelivr.net/npm/bootstrap@5.3.2/dist/css/bootstrap.min.css" rel="stylesheet">
+    <!-- Bootstrap Icons -->
+    <link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/bootstrap-icons@1.11.1/font/bootstrap-icons.css">
+    <link rel="stylesheet" href="style.css">
+</head>
+<body>
+    <div class="container-fluid p-0">
+        <!-- Header -->
+       <header class="hero-header">
+    <div class="overlay">
+            <div class="container">
+                <h1 class="display-5 mb-0"><i class="bi bi-newspaper"></i> Global News Interface</h1>
+                <p class="lead mb-0">Search news articles from around the world</p>
+            </div>
+        </header>
+
+       <section class="hero">
+    <div class="hero-content">
+        <h1>Top Stories</h1>
+        <ul>
+            <li> HEADLINES <span class="price">18</span></li>
+            <li>WORLD UPDATES <span class="price">25</span></li>
+            <li>POLITICS<span class="price">35</span></li>
+            <li>HIGHLIGHTS <span class="price">40</span></li>
+            <li>SPORT & ENTERTAINMENT<span class="price">16</span></li>
+        </ul>
+        <a href="#" class="book-button">VIEW ALL ></a>
+    </div>
+</section>
+        
+
+        <div class="hero">
+        <h1></h1>
+        <p></p>
+    </div>
+
+
+    
+
+        <!-- Main Content -->
+        <div class="container mt-4">
+            <div class="row">
+                <!-- Search Form -->
+                <div class="col-lg-4 mb-4">
+                    <div class="card shadow">
+                        
+                        <div class="card-header bg-info text-white" style="background-color: #faf9f9;">
+                            <h5 class="mb-0"><i class="bi bi-search"></i> Search Criteria</h5>
+                        </div>
+                        <div class="card-body">
+                            <form id="searchForm">
+                                <div class="mb-3">
+                                    <label for="keyword" class="form-label">Keyword/Phrase</label>
+                                    <input type="text" class="form-control" id="keyword" placeholder="e.g., Microsoft, AI, Technology">
+                                </div>
+                                
+                                <div class="row mb-3">
+                                    <div class="col">
+                                        <label for="fromDate" class="form-label">From Date</label>
+                                        <input type="date" class="form-control" id="fromDate">
+                                    </div>
+                                    <div class="col">
+                                        <label for="toDate" class="form-label">To Date</label>
+                                        <input type="date" class="form-control" id="toDate">
+                                    </div>
+                                </div>
+                                
+                                <div class="mb-3">
+                                    <label for="language" class="form-label">Language</label>
+                                    <select class="form-select" id="language">
+                                        <option value="en" selected>English</option>
+                                        <option value="fr">French</option>
+                                        <option value="de">German</option>
+                                        <option value="es">Spanish</option>
+                                        <option value="it">Italian</option>
+                                    </select>
+                                </div>
+                                
+                                <div class="mb-3">
+                                    <label for="sources" class="form-label">Sources (optional)</label>
+                                    <input type="text" class="form-control" id="sources" placeholder="e.g., bbc-news, cnn, techcrunch">
+                                    <div class="form-text">Comma separated source IDs</div>
+                                </div>
+                                
+                                <div class="mb-4">
+                                    <label for="sortBy" class="form-label">Sort By</label>
+                                    <select class="form-select" id="sortBy">
+                                        <option value="publishedAt" selected>Published Date</option>
+                                        <option value="relevancy">Relevancy</option>
+                                        <option value="popularity">Popularity</option>
+                                    </select>
+                                </div>
+                                
+                                <div class="d-grid gap-2">
+                                    <button type="submit" class="btn btn-primary">
+                                        <i class="bi bi-search"></i> Search News
+                                    </button>
+                                    <button type="button" id="resetBtn" class="btn btn-outline-secondary">
+                                        <i class="bi bi-arrow-clockwise"></i> Reset Form
+                                    </button>
+                                </div>
+                            </form>
+                        </div>
+                    </div>
+                    
+
+
+                    
+   
+
+
+                    <!-- API Status -->
+                    <div class="card mt-4 shadow">
+                         <div class="card-header text-white" style="background-color: #000;"></div>
+                        <div class="card-header text-white" >
+                            <h5 class="mb-0"><i class="bi bi-info-circle"></i> API Information</h5>
+                        </div>
+                        <div class="card-body">
+                            <p>This interface uses the <a href="https://newsapi.org" target="_blank">NewsAPI.org</a> service.</p>
+                            <p>You can search for articles using:</p>
+                            <ul>
+                                <li>Keywords or phrases</li>
+                                <li>Date ranges</li>
+                                <li>Language filters</li>
+                                <li>Specific news sources</li>
+                            </ul>
+                            <div class="alert alert-warning">
+                                <i class="bi bi-exclamation-triangle"></i>
+                                <strong>Note:</strong> You need a free API key from NewsAPI.org
+                            </div>
+                        </div>
+                    </div>
+                </div>
+                
+                <!-- Results Section -->
+                <div class="col-lg-8">
+                    <div class="card shadow">
+                        <div class="card-header bg-success text-white d-flex justify-content-between align-items-center">
+                            <h5 class="mb-0"><i class="bi bi-newspaper"></i> News Results</h5>
+                            <span id="resultsCount" class="badge bg-light text-dark">0 articles</span>
+                        </div>
+                        <div class="card-body">
+                            <!-- Loading Indicator -->
+                            <div id="loading" class="text-center d-none">
+                                <div class="spinner-border text-primary" role="status">
+                                    <span class="visually-hidden">Loading...</span>
+                                </div>
+                                <p class="mt-2">Fetching news articles...</p>
+                            </div>
+                            
+                            <!-- Results Container -->
+                            <div id="resultsContainer">
+                                <div class="text-center text-muted py-5">
+                                    <i class="bi bi-newspaper display-1"></i>
+                                    <h4 class="mt-3">No results yet</h4>
+                                    <p>Enter your search criteria and click "Search News" to find articles</p>
+                                </div>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </div>
+
+        <div class="top-bar">
+    <div class="scroll-text">
+        Breaking News ✦ Breaking News ✦ Breaking News ✦ Breaking News ✦Breaking News ✦Breaking News ✦
+    </div>
+</div>
+
+<!-- MAIN SECTION -->
+
+
+<section class="services">
+
+    <div class="service peach">
+        <span class="line"></span>
+        <h2>Merder</h2>
+        <a href="#">VIEW NOW &gt;</a>
+    </div>
+
+    <div class="service image">
+        <img src="image/newsapi23.jpg" alt="Facials">
+    </div>
+
+    <div class="service black">
+        <span class="line white-line"></span>
+        <h2>BREAKING</h2>
+        <a href="#">VIEW NOW &gt;</a>
+    </div>
+
+    <div class="service image">
+        <img src="image/newsapi16.jpg" alt="Makeup">
+    </div>
+
+    <div class="service image">
+        <img src="image/unplash.jpg" alt="Hair Styling">
+    </div>
+
+    <div class="service white">
+        <span class="line"></span>
+        <h2>JOURNAL</h2>
+        <a href="#">VIEW NOW &gt;</a>
+    </div>
+
+    <div class="service image">
+        <img src="image/newsapi28.jpg" alt="Nails">
+    </div>
+
+    <div class="service peach">
+        <span class="line"></span>
+        <h2>HEADLINE</h2>
+        <a href="#">VIEW NOW &gt;</a>
+    </div>
+
+</section>
+
+        
+        <!-- Footer -->
+      <div class="main-content">
+        <h1>Global News Interface</h1>
+        <p>Bringing you the latest headlines, breaking stories, and in-depth reports from around the globe. We combine real-time updates with reliable journalism to keep you informed, aware, and connected to the world as it unfolds.
+        
+        <div class="demo-note">
+            <h3>Footer Features:</h3>
+            <p>• Complete contact information with icons</p>
+            <p>• Navigation links with hover effects</p>
+            <p>• Social media links</p>
+            <p>• Interactive "Let's Chat!" button</p>
+            <p>• Copyright information</p>
+            <p>• Fully responsive design</p>
+        </div>
+        
+        <p>Scroll down to see the footer or resize your browser to see how it adapts to different screen sizes.</p>
+    </div>
+    
+    <footer class="salon-footer">
+        <div class="footer-container">
+            <!-- Logo and Contact Info Section -->
+            <div class="footer-section">
+                <div class="footer-logo">
+                    <i class="fas fa-scissors"></i> Global & Interface
+                </div>
+                <div class="contact-info">
+                    <p><i class="fas fa-map-marker-alt"></i> 500 Terry Francine Street, San Francisco, CA 94158</p>
+                    <p><i class="fas fa-phone"></i> 123-456-7890</p>
+                    <p><i class="fas fa-envelope"></i> info@mysite.com</p>
+                </div>
+                <div class="social-links">
+                    <a href="#" class="social-icon" aria-label="Facebook">
+                        <i class="fab fa-facebook-f"></i>
+                    </a>
+                    <a href="#" class="social-icon" aria-label="Instagram">
+                        <i class="fab fa-instagram"></i>
+                    </a>
+                    <a href="#" class="social-icon" aria-label="Twitter">
+                        <i class="fab fa-twitter"></i>
+                    </a>
+                    <a href="#" class="social-icon" aria-label="Pinterest">
+                        <i class="fab fa-pinterest-p"></i>
+                    </a>
+                </div>
+            </div>
+            
+            <!-- Navigation Links Section -->
+            <div class="footer-section">
+                <h3>Quick Links</h3>
+                <ul class="footer-links">
+                    <li><a href="#"><i class="fas fa-home"></i> Home</a></li>
+                    <li><a href="#"><i class="fas fa-user-friends"></i> About</a></li>
+                    <li><a href="#"><i class="fas fa-concierge-bell"></i>Privacy</a></li>
+                    <li><a href="#"><i class="fas fa-images"></i> Gallery</a></li>
+                    <li><a href="#"><i class="fas fa-calendar-alt"></i> News</a></li>
+                    <li><a href="#"><i class="fas fa-newspaper"></i>Contact</a></li>
+                </ul>
+            </div>
+            
+            <!-- Let's Chat Section -->
+            <div class="footer-section">
+                <h3>Get In Touch</h3>
+                <p>Our news platform is dedicated to delivering trustworthy and up-to-date coverage of global</p>
+                <button class="chat-button">
+                    <i class="fas fa-comment-dots"></i> Let's Chat!
+                </button>
+                <p style="margin-top: 20px; font-size: 0.9rem; color: #aaa;">
+                   politics, technology, business, and entertainment.
+                </p>
+            </div>
+        </div>
+        
+        <div class="copyright">
+            <p>&copy; 2026 Global & Interface. powerd by <a href="https://www.wix.com" target="_blank">Wix</a></p>
+            <p style="margin-top: 5px;">This is a fictional website for demonstration purposes.</p>
+        </div>
+    </footer>
+
+   
+
+    <!-- Bootstrap JS -->
+    <script src="https://cdn.jsdelivr.net/npm/bootstrap@5.3.2/dist/js/bootstrap.bundle.min.js"></script>
+    <!-- Custom JS -->
+    <script src="script.js"></script>
+</body>
+</html>
